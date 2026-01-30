@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cmd="${1:-}"
+
+case "$cmd" in
+  gateway)
+    exec python3 -m moltbot gateway
+    ;;
+  ""|help|-h|--help)
+    echo "Usage: clawdbot gateway"
+    exit 0
+    ;;
+  *)
+    echo "Unknown command: $cmd"
+    echo "Usage: clawdbot gateway"
+    exit 2
+    ;;
+esac
